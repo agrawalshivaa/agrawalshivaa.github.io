@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiva Agrawal </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f9fafb;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f4c81;
+      --accent-soft: #eef5fc;
+      --tag-bg: #f3f4f6;
+      --max-w: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Page Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    .section {
+      padding-top: 2.25rem;
+      margin-top: 2.25rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 64px;
+    }
+
+    .section:first-child {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 1.15rem;
+      color: var(--text);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* About Section */
+    .about-layout {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .portrait-box {
+      width: 250px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .portrait {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--accent-soft);
+      display: block;
+      margin: 0 auto 0.9rem;
+    }
+
+    .icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: 1.3rem;
+    }
+
+    .icon-row a {
+      color: var(--text);
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .icon-row a:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .about-content {
+      flex: 1;
+      min-width: 270px;
+    }
+
+    .about-content h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .role-line {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .about-content p {
+      color: #374151;
+      margin-bottom: 0.8rem;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .keyword {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pub-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0 1.25rem;
+}
+
+.skills-compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.skills-compact p {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .skills-compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pub-list-tight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pub-card-tight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.pub-card-tight .pub-thumb {
+  width: 112px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.pub-card-tight .pub-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+.pub-card-tight .pub-authors,
+.pub-card-tight .pub-venue {
+  font-size: 0.79rem;
+  line-height: 1.32;
+  color: var(--muted, #555);
+}
+
+.pub-card-tight .pub-venue {
+  margin-top: 0.1rem;
+}
+
+.pub-card-tight .pub-links {
+  display: inline;
+  margin-left: 0.4rem;
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+
+.pub-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(15, 76, 129, 0.08);
+  padding: 0.02rem 0.4rem;
+  border-radius: 4px;
+  margin-right: 0.3rem;
+}
+
+@media (max-width: 600px) {
+  .pub-card-tight {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pub-card-tight .pub-thumb {
+    width: 100%;
+    height: 120px;
+  }
+}
+
+
+/* Publications Layout (Year-wise with Left Image) */
+.pub-year-heading {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 1.35rem 0 0.75rem;
+}
+
+.pub-year-heading:first-of-type {
+  margin-top: 0.25rem;
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.pub-card {
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+}
+
+.pub-thumb {
+  width: 170px;
+  height: 102px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  object-fit: contain;
+  background: var(--surface);
+  padding: 3px;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.pub-details {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.pub-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.pub-authors {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+
+.pub-venue {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.pub-links {
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .pub-card {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .pub-thumb {
+    width: 100%;
+    height: 140px;
+  }
+}
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .project-stack {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .project-footer {
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      gap: 1rem;
+      padding-top: 0.35rem;
+    }
+
+    /* CV Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: baseline;
+    }
+
+    .timeline-period {
+      width: 135px;
+      flex-shrink: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .timeline-body {
+      flex: 1;
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timeline-org {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .timeline-detail {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-top: 0.2rem;
+    }
+
+    /* Two-Column Grid for Stack & Hobbies */
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      background: var(--bg);
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .panel ul {
+      padding-left: 1.15rem;
+    }
+
+    .panel li {
+      font-size: 0.91rem;
+      color: #374151;
+      margin-bottom: 0.4rem;
+    }
+
+    .panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .site-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .portrait-box {
+        width: 100%;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-item {
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+    }
+
+    .profile-photo {
+    width: 250px;
+    height: 400px;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: top center;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    display: block;
+    margin: 2.75rem auto 0.85rem;
+}
+/* Clean Academic News List */
+.news-list {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.news-list::-webkit-scrollbar {
+  width: 6px;
+}
+.news-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.news-entry {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.news-date {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #64748b);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.news-body a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.news-body a:hover {
+  text-decoration: underline;
+}
+
+.gallery-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.4rem 0.25rem 0.75rem;
+  scroll-snap-type: x mandatory;
+}
+
+.gallery-card {
+  position: relative;
+  flex: 0 0 235px;
+  scroll-snap-align: start;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 0.65rem 0.5rem 0.85rem 0.25rem;
+  scroll-snap-type: x mandatory;
+}
+
+.gallery-card {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 235px;
+  scroll-snap-align: start;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--surface, #ffffff);
+  cursor: pointer;
+  user-select: none;
+}
+
+.gallery-card.has-stack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--surface, #f8fafc);
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 8px;
+  transform: translate(5px, -5px);
+  z-index: -1;
+}
+
+.gallery-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10; /* auto-adjusts height to card width */
+  overflow: hidden;
+  border-radius: 7px 7px 0 0;
+  background: #f1f5f9;
+}
+
+.gallery-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* fills container cleanly */
+  object-position: center;   /* keeps main subject centered */
+}
+
+.gallery-count {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(15, 23, 42, 0.7);
+  color: #fff;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.gallery-card:hover .gallery-nav {
+  opacity: 1;
+}
+
+.gallery-prev { left: 6px; }
+.gallery-next { right: 6px; }
+
+.gallery-caption {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.79rem;
+  color: var(--muted, #475569);
+  line-height: 1.32;
+}
+/* Small expand button on gallery cards */
+.gallery-zoom {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.gallery-zoom:hover {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.92);
+}
+
+/* Lightbox overlay */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.25rem;
+}
+
+.lightbox-backdrop.open {
+  display: flex;
+}
+
+.lightbox-box {
+  position: relative;
+  max-width: min(900px, 92vw);
+  max-height: 88vh;
+  background: var(--surface, #fff);
+  border-radius: 10px;
+  padding: 0.75rem 0.75rem 0.9rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-box img {
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.lightbox-caption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text, #1e293b);
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-arrow {
+  position: absolute;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-close {
+  top: -12px;
+  right: -12px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+}
+
+.lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  font-size: 1.35rem;
+}
+
+.lightbox-prev { left: 14px; }
+.lightbox-next { right: 14px; }
+  </style>
+</head>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const backdrop = document.getElementById('gallery-lightbox');
+    const lbImg = backdrop ? backdrop.querySelector('img') : null;
+    const lbCaption = backdrop ? backdrop.querySelector('.lightbox-caption') : null;
+    const lbClose = backdrop ? backdrop.querySelector('.lightbox-close') : null;
+    const lbPrev = backdrop ? backdrop.querySelector('.lightbox-prev') : null;
+    const lbNext = backdrop ? backdrop.querySelector('.lightbox-next') : null;
+
+    let activePhotos = [];
+    let activeCaption = '';
+    let activeIndex = 0;
+
+    function renderLightbox() {
+      if (!backdrop || !lbImg || !activePhotos.length) return;
+      lbImg.src = activePhotos[activeIndex];
+      lbImg.alt = activeCaption;
+      if (lbCaption) {
+        const counter = activePhotos.length > 1 ? ` (${activeIndex + 1}/${activePhotos.length})` : '';
+        lbCaption.textContent = `${activeCaption}${counter}`;
+      }
+      if (lbPrev) lbPrev.style.display = activePhotos.length > 1 ? 'grid' : 'none';
+      if (lbNext) lbNext.style.display = activePhotos.length > 1 ? 'grid' : 'none';
+    }
+
+    function openLightbox(photos, caption, startIndex = 0) {
+      if (!backdrop || !lbImg || !photos.length) return;
+      activePhotos = photos;
+      activeCaption = caption;
+      activeIndex = startIndex;
+      renderLightbox();
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      if (!backdrop) return;
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeLightbox();
+      });
+    }
+    if (lbPrev) {
+      lbPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!activePhotos.length) return;
+        activeIndex = (activeIndex - 1 + activePhotos.length) % activePhotos.length;
+        renderLightbox();
+      });
+    }
+    if (lbNext) {
+      lbNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!activePhotos.length) return;
+        activeIndex = (activeIndex + 1) % activePhotos.length;
+        renderLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!backdrop || !backdrop.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && activePhotos.length > 1) {
+        activeIndex = (activeIndex - 1 + activePhotos.length) % activePhotos.length;
+        renderLightbox();
+      }
+      if (e.key === 'ArrowRight' && activePhotos.length > 1) {
+        activeIndex = (activeIndex + 1) % activePhotos.length;
+        renderLightbox();
+      }
+    });
+
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      const media = card.querySelector('.gallery-media');
+      const img = media ? media.querySelector('img') : null;
+      const captionEl = card.querySelector('.gallery-caption');
+      if (!media || !img) return;
+
+      const rawPhotos = card.dataset.photos
+        ? card.dataset.photos.split(',').map(s => s.trim()).filter(Boolean)
+        : [img.getAttribute('src')].filter(Boolean);
+
+      const captionText = captionEl ? captionEl.textContent.trim() : (img.alt || '');
+      let idx = 0;
+
+      if (backdrop && lbImg) {
+        const zoomBtn = document.createElement('button');
+        zoomBtn.type = 'button';
+        zoomBtn.className = 'gallery-zoom';
+        zoomBtn.innerHTML = '&#x2922;';
+        zoomBtn.title = 'View larger';
+        zoomBtn.setAttribute('aria-label', 'View larger photo');
+        zoomBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLightbox(rawPhotos, captionText, idx);
+        });
+        media.appendChild(zoomBtn);
+      }
+
+      if (rawPhotos.length <= 1) {
+        if (backdrop && lbImg) {
+          card.addEventListener('click', () => openLightbox(rawPhotos, captionText, 0));
+        }
+        return;
+      }
+
+      card.classList.add('has-stack');
+
+      const badge = document.createElement('span');
+      badge.className = 'gallery-count';
+      badge.textContent = `1 / ${rawPhotos.length}`;
+
+      const prev = document.createElement('button');
+      prev.className = 'gallery-nav gallery-prev';
+      prev.type = 'button';
+      prev.innerHTML = '&#8249;';
+      prev.setAttribute('aria-label', 'Previous photo');
+
+      const next = document.createElement('button');
+      next.className = 'gallery-nav gallery-next';
+      next.type = 'button';
+      next.innerHTML = '&#8250;';
+      next.setAttribute('aria-label', 'Next photo');
+
+      media.append(badge, prev, next);
+
+      const show = (n) => {
+        idx = (n + rawPhotos.length) % rawPhotos.length;
+        img.src = rawPhotos[idx];
+        badge.textContent = `${idx + 1} / ${rawPhotos.length}`;
+      };
+
+      prev.addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+      next.addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
+      card.addEventListener('click', () => show(idx + 1));
+    });
+  });
+</script>
+
+<div id="gallery-lightbox" class="lightbox-backdrop" aria-hidden="true">
+  <div class="lightbox-box" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox-arrow lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <img src="" alt="" />
+    <button type="button" class="lightbox-arrow lightbox-next" aria-label="Next photo">&#8250;</button>
+    <div class="lightbox-caption"></div>
+  </div>
+</div>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#about"></a>
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <a href="#about">About Me</a>
+        <a href="#news">News and Activities</a>
+        <a href="#projects">Project Work</a>
+        <a href="#publications">Publications</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#stack-hobbies">Hobbies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- About Me -->
+    <section id="about" class="section">
+      <div class="about-layout">
+        <div class="portrait-box">
+          <!-- Upload profile.jpg to the root of your repository -->
+          <img class="profile-photo" src="/images/profile_photo.jpeg" alt="Dr.-Ing. Shiva Agrawal"
+               onerror="this.style.display='none';" />
+          <h2 style="margin-bottom: 0.9rem;">(Dr.-Ing.) Shiva Agrawal</h2>
+          <div class="icon-row">
+            <a href="mailto:agrawalshivaa@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/shiva-agrawal-06562510a/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://scholar.google.com/citations?user=x4EnqCwAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+            <a href="https://orcid.org/0000-0001-8633-341X" target="_blank" rel="noopener" title="ORCID"><i class="ai ai-orcid"></i></a>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <h2>About Me</h2>
+          <div style="font-size: 0.92rem; text-align: justify;">
+
+            <p style="color: #b91c1c; font-weight: 600;">
+            (I am currently actively seeking new opportunities in Perception and AI, focusing on computer vision, 
+            radar perception, and multi-sensor fusion.)
+          </p>
+          <p>
+            Since January 2021, I have been working as a Research Associate and Technical Project Lead at the Institute for Innovative Mobility (IIMo), 
+            Technische Hochschule Ingolstadt (THI), Germany, focusing on multi-sensor perception and AI. In April 2026, I earned my Ph.D. 
+            (Dr.-Ing., magna cum laude (excellent grade)) from THI. Prior to that, I spent 4 years as a System and Algorithm Developer in 
+            ADAS Perception at Automotive Safety Technologies GmbH (now VAIVA GmbH - AUDI AG company) in Ingolstadt, Germany.
+          </p>
+          <p>
+            I architected, built, and field-tested urban multi-sensor perception systems (RGB cameras with varied lenses, 2D/3D radars, 3D lidars, and GNSS) 
+            including mechanical and electrical designs, alongside algorithms for multi-sensor spatial calibration, time synchronization, and large-scale data 
+            collection/labeling pipelines. My hands-on experience spans monocular/multi-camera computer vision, radar signal and point-cloud perception, 
+            decision-level and deep learning feature-level camera&ndash;radar fusion for 3D object and road user detection, Kalman filter multi-object tracking (MOT), 
+            and real-time edge deployment.
+          </p>
+          <p>
+            In addition to hands-on engineering and research, I have served as technical lead on three government-funded research projects with a 
+            combined budget of more than 1 million &euro;, working with partners including AUDI, Continental (now AUMOVIO), Blickfeld, NewSense 
+            Engineering, efs-techhub, eMundo, and IFG Ingolstadt, while supervising five research interns and two master thesis students.
+          </p>
+          </div>
+          
+        </div>
+      </div>
+      <h3 class="pub-year-heading" style="margin-top: 1.25rem;">Technical Skills</h3>
+<div class="skills-compact">
+  <p><strong>Programming &amp; AI:</strong> C++, Python, MATLAB, PyTorch, OpenCV, ROS 1/2, PCL, Eigen, UML, TensorRT</p>
+  <p><strong>Sensors:</strong> RGB Cameras (long range, short range, fish eye), 2D / 3D Radars, 3D Lidars, GNSS </p>
+  <p><strong>Interfaces:</strong> Ethernet (UDP), BRR, I2C, SPI, RS232, USB</p>
+  <p><strong>Embedded:</strong>  NVIDIA Jetson AGX Orin/Xavier, Industrial Edge devices with inbuild GPUs, Raspberry Pi, ESP32</p>
+  <p><strong>Tools, CAD &amp; Standards:</strong> Git, ADTF, DOORS, JIRA, Confluence, VS Code, KiCAD, FreeCAD, ISO 26262</p>
+  <p><strong>Operating Systems:</strong> Linux (Ubuntu) 18.04, 20.04, 22.04, Windows 10, 11</p>
+</div>
+    </section>
+
+  <section id="news" class="section">
+  <h2 class="section-title">News and Activities</h2>
+
+  <div class="news-list">
+    <div class="news-entry">
+      <span class="news-date">10/2026</span>
+      <span class="news-body">Attended my Doctoral convocation at Technische Hoschule Ingolstadt, Germany.(<a href="#gallery">photos</a>).</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">10/2026</span>
+      <span class="news-body">Presented my work on 3D shape and orientation estimation at <a href="https://arxiv.org/abs/2610.18417" target="_blank" rel="noopener">IEEE SDF 2026 Symposium</a> in Bonn (<a href="#gallery">photos</a>).</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">09/2026</span>
+      <span class="news-body">Paper on hardware-triggered multi-sensor time synchronization presented at IEEE ITSC 2026, Naples, Italy.</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">07/2026</span>
+      <span class="news-body">Congratulation to Hitesh Vandanapu (my Master thesis student) who successfully defended his thesis and received 1.3 grade.</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">05/2026</span>
+      <span class="news-body">Paper on hardware-triggered multi-sensor time synchronization accepted at IEEE ITSC 2026</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">04/2026</span>
+      <span class="news-body">Defended my Ph.D. dissertation (<em>Dr.-Ing., magna cum laude</em>) at Technische Hochschule Ingolstadt (<a href="#gallery">photos</a>).</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">11/2025</span>
+      <span class="news-body">Submitted my dissertation to doctoral school.</span>
+    </div>
+
+    <div class="news-entry">
+      <span class="news-date">06/2025</span>
+      <span class="news-body">Published <a href="https://doi.org/10.3390/s25113422" target="_blank" rel="noopener">Infra-3DRC-FusionNet</a> in <em>Sensors journal</em>.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Project Work -->
+<section id="projects" class="section">
+  <h2 class="section-title">Project Work</h2>
+
+  <div class="projects-grid">
+    <article class="project-card">
+      <div>
+        <div class="project-stack">PyTorch &bull; C++ &bull; ROS 2 &bull; Jetson AGX Orin</div>
+        <h3>Camera &amp; 3D Radar Perception and Tracking</h3>
+        <p>
+          Feature-level CNN fusion and real-time C++ EKF tracking combining RGB camera and 3D radar data for low-light and all-weather road-user perception, benchmarked against LiDAR ground truth.
+        </p>
+      </div>
+      <div class="project-footer">
+        <a href="projects/camera-radar-fusion.html">Details &amp; Media &rarr;</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-stack">C++17 &bull; ROS 2 &bull; TensorRT &bull; Eigen &bull; PCL</div>
+        <h3>Real-Time C++ ROS 2 Perception &amp; MOT</h3>
+        <p>
+          Modular C++ ROS 2 nodes covering TensorRT FP16 object detection (30 FPS), multi-frame radar DBSCAN clustering (20 FPS), and multi-rate Kalman filter tracking.
+        </p>
+      </div>
+      <div class="project-footer">
+        <a href="projects/ros2-cpp-perception.html">Pipeline &amp; Demo &rarr;</a>
+        <a href="https://github.com/agrawalshivaa" target="_blank" rel="noopener">GitHub &rarr;</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-stack">ROS 1/2 &bull; IEEE 1588 PTP &bull; OpenCV &bull; PnP</div>
+        <h3>INFRA-3DRC Platform &amp; Calibration</h3>
+        <p>
+          Multi-sensor perception station with RGB cameras, 2D/3D radars, and LiDAR ground truth, PTP/NTP time synchronization, 3D-to-2D/3D calibration, and semi-automated cross-modal labeling.
+        </p>
+      </div>
+      <div class="project-footer">
+        <a href="projects/infra-3drc.html">Details &rarr;</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div>
+        <div class="project-stack">MATLAB (OOP) &bull; ADTF &bull; CAN-FD &bull; ISO 26262</div>
+        <h3>Series Radar Evaluation &amp; Test Tracks</h3>
+        <p>
+          10,000+ line OOP MATLAB evaluation suite for mid-range and 4-corner radars, plus Audi A8 test campaigns in Ingolstadt and Nard&ograve; using ADTF, GNSS, and Automotive Ethernet.
+        </p>
+      </div>
+      <div class="project-footer">
+        <a href="projects/adas-radar-validation.html">Details &rarr;</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+    <!-- Publications -->
+
+<section id="publications" class="section">
+  <h2 class="section-title">Publications &amp; Datasets</h2>
+
+  <div class="pub-list-tight">
+    <!-- 2026 -->
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="3D Shape and Orientation Estimation thumbnail"
+           src="/images/2026__3d_shape_paper_thumbnail_image.png" />
+      <div class="pub-details">
+        <div class="pub-title">Resource-Efficient 3D Shape and Orientation Estimation of Road Users using Roadside RGB Camera and 3D Radar</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, S. Bhanderi, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2026 &middot; Conference</span>18th IEEE Symp. Sensor Data Fusion (SDF)
+          <span class="pub-links">&middot; <a href="https://arxiv.org/abs/2610.18417" target="_blank" rel="noopener">pre-print</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="Time Synchronization thumbnail"
+           src="/images/2026__hardware_trigger_thumbnail_image.png" />
+      <div class="pub-details">
+        <div class="pub-title">Hardware-triggered Time Synchronization of Roadside Multi-lidar, Multi-camera Measurement System for Accurate Data Alignment</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, S. Bhanderi, Z. Yan, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2026 &middot; Conference</span>IEEE ITSC
+          <span class="pub-links">&middot; <a href="https://arxiv.org/abs/2607.15889" target="_blank" rel="noopener">pre-print</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="Doctoral Dissertation thumbnail"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='204' viewBox='0 0 340 204'%3E%3Crect width='340' height='204' fill='%23eef5fc'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230f4c81' font-family='Arial,sans-serif' font-size='16' font-weight='600'%3EDoctoral Thesis%3C/text%3E%3C/svg%3E" />
+      <div class="pub-details">
+        <div class="pub-title">AI-based Sensor Fusion of Roadside RGB Camera and 3D Radar</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong></div>
+        <div class="pub-venue">
+          <span class="pub-badge">2026 &middot; Thesis</span>Dr.-Ing. Dissertation (<em>magna cum laude</em>), THI
+          <span class="pub-links">&middot; <a href="https://opus4.kobv.de/opus4-haw/frontdoor/index/index/docId/6983" target="_blank" rel="noopener">dissertation</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2025 -->
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="Infra-3DRC-FusionNet thumbnail"
+           src="/images/2025_infra_3drc_fusionnet_thumbnail_image.png" />
+      <div class="pub-details">
+        <div class="pub-title">Infra-3DRC-FusionNet: Deep fusion of roadside mounted RGB mono camera and three-dimensional automotive radar for traffic user detection</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, S. Bhanderi, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2025 &middot; Journal</span>Sensors, 25(11), 3422
+          <span class="pub-links">&middot; <a href="https://doi.org/10.3390/s25113422" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="3+1D Radar Segmentation thumbnail"
+           src="/images/2025__radar_segmentation_thumbnail_image.png" />
+      <div class="pub-details">
+        <div class="pub-title">Deep segmentation of 3+ 1D radar point cloud for real-time roadside traffic user detection</div>
+        <div class="pub-authors">S. Bhanderi, <strong>S. Agrawal</strong>, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2025 &middot; Journal</span>Scientific Reports, 15(1), 38489
+          <span class="pub-links">&middot; <a href="https://www.nature.com/articles/s41598-025-23019-6" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="pub-card-tight">
+      <img class="pub-thumb" src="image/infra-3drc.png" alt="INFRA-3DRC dataset thumbnail" />
+      <div class="pub-details">
+        <div class="pub-title">INFRA-3DRC dataset</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong> and S. Bhanderi</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2024 &middot; Dataset</span>Fraunhofer IVI via Fordatis
+          <span class="pub-links">&middot; <a href="https://github.com/FraunhoferIVI/INFRA-3DRC-Dataset" target="_blank" rel="noopener">GitHub</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-card-tight">
+      <img class="pub-thumb" src= "images/2024_auto_labeling_thumbnail_image.png" alt="Semi-automatic Annotation thumbnail"/>
+      <div class="pub-details">
+        <div class="pub-title">Semi-automatic annotation of 3D Radar and camera for smart infrastructure-based perception</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, S. Bhanderi, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2024 &middot; Journal</span>IEEE Access, 12, 34325&ndash;34341
+          <span class="pub-links">&middot; <a href="https://doi.org/10.1109/ACCESS.2024.3373310" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="pub-card-tight">
+      <img class="pub-thumb" src= "images/2023_auto_calibration_thumbnail_image.png" alt="Multi-target Calibration thumbnail"/>
+      <div class="pub-details">
+        <div class="pub-title">Static multi-target-based auto-calibration of RGB cameras, 3D Radar, and 3D Lidar sensors</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, S. Bhanderi, K. Doycheva, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2023 &middot; Journal</span>IEEE Sensors Journal, 23(18), 21493&ndash;21505
+          <span class="pub-links">&middot; <a href="https://doi.org/10.1109/JSEN.2023.3300957" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="VRU Detection thumbnail"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='204' viewBox='0 0 340 204'%3E%3Crect width='340' height='204' fill='%23eef5fc'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230f4c81' font-family='Arial,sans-serif' font-size='16' font-weight='600'%3EVRU Segmentation%3C/text%3E%3C/svg%3E" />
+      <div class="pub-details">
+        <div class="pub-title">Instance segmentation and detection of children to safeguard vulnerable traffic user by infrastructure</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, S. Bhanderi, S. Amanagi, K. Doycheva, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2023 &middot; Conference</span>VEHITS, pp. 206&ndash;214
+          <span class="pub-links">&middot; <a href="https://doi.org/10.5220/0011825400003479" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="Roadside Infrastructure thumbnail"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='204' viewBox='0 0 340 204'%3E%3Crect width='340' height='204' fill='%23eef5fc'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230f4c81' font-family='Arial,sans-serif' font-size='16' font-weight='600'%3ESmart Roadside%3C/text%3E%3C/svg%3E" />
+      <div class="pub-details">
+        <div class="pub-title">Intelligent roadside infrastructure for connected mobility</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong>, R. Song, K. Doycheva, A. Knoll, and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2023 &middot; Book Chapter</span>Smart Cities, Green Tech. &amp; ITS (Springer CCIS 1843), pp. 134&ndash;157
+          <span class="pub-links">&middot; <a href="https://doi.org/10.1007/978-3-031-37470-8_6" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="Connected Vehicle Assist thumbnail"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='204' viewBox='0 0 340 204'%3E%3Crect width='340' height='204' fill='%23eef5fc'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230f4c81' font-family='Arial,sans-serif' font-size='16' font-weight='600'%3EConnected Assist%3C/text%3E%3C/svg%3E" />
+      <div class="pub-details">
+        <div class="pub-title">Concept of smart infrastructure for connected vehicle assist and traffic flow optimization</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong> et al.</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2022 &middot; Conference</span>VEHITS, pp. 360&ndash;367
+          <span class="pub-links">&middot; <a href="https://doi.org/10.5220/0011068800003191" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="pub-card-tight">
+      <img class="pub-thumb" alt="IN2Lab Test Field thumbnail"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='204' viewBox='0 0 340 204'%3E%3Crect width='340' height='204' fill='%23eef5fc'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230f4c81' font-family='Arial,sans-serif' font-size='16' font-weight='600'%3EIN2Lab Perception%3C/text%3E%3C/svg%3E" />
+      <div class="pub-details">
+        <div class="pub-title">Concept of infrastructure-based environment perception for IN2Lab test field for automated driving</div>
+        <div class="pub-authors"><strong>S. Agrawal</strong> and G. Elger</div>
+        <div class="pub-venue">
+          <span class="pub-badge">2021 &middot; Conference</span>IEEE ISC2, pp. 1&ndash;4
+          <span class="pub-links">&middot; <a href="https://doi.org/10.1109/ISC253183.2021.9562894" target="_blank" rel="noopener">paper</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+ <!-- Gallery section -->
+
+<section id="gallery" class="section">
+  <h2 class="section-title">Photo Gallery</h2>
+
+  <div class="gallery-strip">
+    <!-- Multi-photo stack -->
+    <div class="gallery-card" data-photos="images/gallery/event_1/01.JPG, images/gallery/event_1/02.JPG, images/gallery/event_1/03.PNG">
+      <div class="gallery-media">
+        <img src="images/gallery/event_1/01.JPG" alt="IEEE SDF 2026 Presentation, Bonn" />
+      </div>
+      <div class="gallery-caption">IEEE SDF 2026 Presentation, Bonn</div>
+    </div>
+
+    <!-- Single-photo card -->
+    <div class="gallery-card">
+      <div class="gallery-media">
+        <img src="images/gallery/event_1/04.PNG" alt="Dr.-Ing. Defense at THI (Apr 2026)" />
+      </div>
+      <div class="gallery-caption">Dr.-Ing. Defense at THI (Apr 2026)</div>
+    </div>
+  </div>
+</section>
+
+
+
+    
+<!-- Hobbies -->
+<section id="stack-hobbies" class="section">
+  <h2>Hobbies</h2>
+    <div class="panel">
+      <ul>
+        <li><strong>Sports:</strong> Cycling and Badminton</li>
+        <li><strong>Leisure:</strong> Non-fiction books, movies, and traveling to new places</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Shiva Agrawal
+  </footer>
+
+</body>
+</html>
