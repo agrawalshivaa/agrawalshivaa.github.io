@@ -396,17 +396,33 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="panel">
-        <h2>My Contributions</h2>
-        <ul>
-          <li><strong>Item One:</strong> Placeholder description for the first technical highlight or deliverable.</li>
-          <li><strong>Item Two:</strong> Placeholder description for the second technical highlight or deliverable.</li>
-          <li><strong>Item Three:</strong> Placeholder description for the third technical highlight or deliverable.</li>
-          <li><strong>Item Four:</strong> Placeholder description for the fourth technical highlight or deliverable.</li>
-        </ul>
-      </div>
-    </section>
+   <section class="section">
+  <div class="panel">
+    <h2>System Overview</h2>
+    <ul style="grid-template-columns: 1fr;">
+      <li><strong>Sensors (1 Node / 3 Sensors):</strong> A single perception sensor node integrates 1 RGB camera, 1 3D radar, and 1 3D LiDAR 
+        for 3D road user perception.</li>
+      <li><strong>Node-Level Hardware Design:</strong> Inside the node's control cabinet, sensors are connected to 
+        an industrial Gigabit Ethernet switch so data streams feed into a local edge computer running ROS 1 on Ubuntu 18.04 LTS,
+         with the camera connected via PoE, the 3D radar interfaced to the network through a BRR-to-Ethernet converter, 
+         and the 3D LiDAR connected directly over Ethernet, while separate 12V, 24V, and 48V DC power supplies power the hardware components 
+         and an Orin AGX is connected during data collection in bad weather conditions.</li>
+      <li><strong>Time Synchronization:</strong> Software-based clock synchronization is performed using NTP synchronized using the 
+        internet so sensor streams and ROS 1 messages maintain aligned timestamps; camera (30 fps) and radar (20 fps) 
+        frames are aligned in software within 10 ms, and synchronized camera–radar frames are aligned with LiDAR (20 fps) within 25 ms 
+        exclusively for ground-truth (GT) scenes.</li>
+      <li><strong>Calibration:</strong> Camera intrinsic parameters are determined in the lab using a checkerboard pattern, 
+        while cross-sensor extrinsic calibration across the RGB camera, 3D radar, and 3D LiDAR is performed using developed static multi-target-pair 
+        auto-calibration method, combining Mask-RCNN target detection on the camera, intensity filtering with DBSCAN on the LiDAR, 
+        and RCS filtering on the radar, followed by target-pair validation, PnP-RANSAC for 3D-to-2D projection, 
+        and rigid 3D-to-3D transformation alignment.</li> 
+        <li><strong>Data Collection &amp; Annotation:</strong> Field recordings are collected using a custom GUI-based tool built with ROS 1 
+            and Qt in Python, and the resulting datasets are annotated for perception development and evaluation using developed semi-automatic annotation framework.</li>
+       <li><strong>Sensor Fusion:</strong> A camera- and radar-based feature-level AI-fusion algorithm is developed for 
+        3D road user detection in bad light adn weather conditions, alongside object-level fusion algorithms for benchmarking.</li>
+    </ul>
+  </div>
+</section>
 
   </main>
 
