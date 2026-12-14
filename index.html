@@ -16,7 +16,7 @@
       --accent: #0f4c81;
       --accent-soft: #eef5fc;
       --tag-bg: #f3f4f6;
-      --max-w: 880px;
+      --max-w: 1280px;
     }
 
     * {
@@ -530,14 +530,14 @@
 
     .profile-photo {
     width: 250px;
-    height: 400px;
+    height: 320px;
     border-radius: 16px;
     object-fit: cover;
     object-position: top center;
     border: 1px solid var(--border);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     display: block;
-    margin: 2.75rem auto 0.85rem;
+    margin: 0.50rem auto 0.85rem;
 }
 /* Clean Academic News List */
 .news-list {
@@ -794,8 +794,38 @@
   font-size: 1.35rem;
 }
 
+
 .lightbox-prev { left: 14px; }
 .lightbox-next { right: 14px; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (max-width: 820px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface, #f9fafb);
+}
+
+.project-card--empty {
+  border-style: dashed;
+  background: transparent;
+  min-height: 220px;
+}
   </style>
 </head>
 
@@ -978,7 +1008,7 @@
           <!-- Upload profile.jpg to the root of your repository -->
           <img class="profile-photo" src="/images/profile_photo.jpeg" alt="Dr.-Ing. Shiva Agrawal"
                onerror="this.style.display='none';" />
-          <h2 style="margin-bottom: 0.9rem;">(Dr.-Ing.) Shiva Agrawal</h2>
+          <h2 style="margin-bottom: 0.3rem;">(Dr.-Ing.) Shiva Agrawal</h2>
           <div class="icon-row">
             <a href="mailto:agrawalshivaa@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
             <a href="https://www.linkedin.com/in/shiva-agrawal-06562510a/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -1095,66 +1125,29 @@
   </div>
 </section>
 
-<!--
+<!--  
 <section id="projects" class="section">
   <h2 class="section-title">Project Work</h2>
+<div class="projects-grid">
+  <article class="project-card">
+    <div>
+      <div class="project-stack">ROS 1 &bull; Ubuntu 18.04 LTS &bull; NTP &bull; OpenCV &bull; Jetson AGX Orin</div>
+      <h3>Multi-Sensor System Design</h3>
+      <p>
+        Different multi-sensor platform design, development, time-sync, and calibration for perception.
+      </p>
+    </div>
+    <div class="project-footer">
+      <a href="/html_sub_pages/in2lab_system.html">11 outdoor multi-modal sensor nodes.</a>
+      <a href="/html_sub_pages/infra_system.html">One portable multi-modal sensor node.;</a>
+    </div>
+  </article>
 
-  <div class="projects-grid">
-    <article class="project-card">
-      <div>
-        <div class="project-stack">PyTorch &bull; C++ &bull; ROS 2 &bull; Jetson AGX Orin</div>
-        <h3>Camera &amp; 3D Radar Perception and Tracking</h3>
-        <p>
-          Feature-level CNN fusion and real-time C++ EKF tracking combining RGB camera and 3D radar data for low-light and all-weather road-user perception, benchmarked against LiDAR ground truth.
-        </p>
-      </div>
-      <div class="project-footer">
-        <a href="projects/camera-radar-fusion.html">Details &amp; Media &rarr;</a>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div>
-        <div class="project-stack">C++17 &bull; ROS 2 &bull; TensorRT &bull; Eigen &bull; PCL</div>
-        <h3>Real-Time C++ ROS 2 Perception &amp; MOT</h3>
-        <p>
-          Modular C++ ROS 2 nodes covering TensorRT FP16 object detection (30 FPS), multi-frame radar DBSCAN clustering (20 FPS), and multi-rate Kalman filter tracking.
-        </p>
-      </div>
-      <div class="project-footer">
-        <a href="projects/ros2-cpp-perception.html">Pipeline &amp; Demo &rarr;</a>
-        <a href="https://github.com/agrawalshivaa" target="_blank" rel="noopener">GitHub &rarr;</a>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div>
-        <div class="project-stack">ROS 1/2 &bull; IEEE 1588 PTP &bull; OpenCV &bull; PnP</div>
-        <h3>INFRA-3DRC Platform &amp; Calibration</h3>
-        <p>
-          Multi-sensor perception station with RGB cameras, 2D/3D radars, and LiDAR ground truth, PTP/NTP time synchronization, 3D-to-2D/3D calibration, and semi-automated cross-modal labeling.
-        </p>
-      </div>
-      <div class="project-footer">
-        <a href="projects/infra-3drc.html">Details &rarr;</a>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div>
-        <div class="project-stack">MATLAB (OOP) &bull; ADTF &bull; CAN-FD &bull; ISO 26262</div>
-        <h3>Series Radar Evaluation &amp; Test Tracks</h3>
-        <p>
-          10,000+ line OOP MATLAB evaluation suite for mid-range and 4-corner radars, plus Audi A8 test campaigns in Ingolstadt and Nard&ograve; using ADTF, GNSS, and Automotive Ethernet.
-        </p>
-      </div>
-      <div class="project-footer">
-        <a href="projects/adas-radar-validation.html">Details &rarr;</a>
-      </div>
-    </article>
-  </div>
+  <article class="project-card project-card--empty" aria-hidden="true"></article>
+</div>
 </section>
 -->
+
 
     <!-- Publications -->
 
