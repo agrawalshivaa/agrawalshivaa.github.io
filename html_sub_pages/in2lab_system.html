@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Sensor System 1&mdash; Shiva Agrawal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f9fafb;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f4c81;
+      --accent-soft: #eef5fc;
+      --tag-bg: #f3f4f6;
+      --max-w: 1400px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Wide Page Layout (removes side margins around columns) */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.75rem 1rem 3.5rem;
+    }
+
+    .section {
+      padding-top: 1.75rem;
+      margin-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section:first-child {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .page-header h1 {
+      font-size: 1.8rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Standard Text Panel */
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      background: var(--surface);
+    }
+
+    .panel h2,
+    .panel h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
+
+    .panel ul {
+      padding-left: 1.15rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 0.35rem 2rem;
+    }
+
+    .panel li {
+      font-size: 0.91rem;
+      color: #374151;
+    }
+
+    /* Full-Width Two-Column Map + Sensor Node Image Viewer */
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .viewer-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel ul {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .viewer-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      padding: 0 0.15rem;
+    }
+
+    .viewer-header strong {
+      color: var(--accent);
+    }
+
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg);
+      user-select: none;
+    }
+
+    .map-wrapper img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(15, 76, 129, 0.12);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hotspot:hover {
+      background: rgba(15, 76, 129, 0.28);
+      border-color: var(--accent);
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .hotspot.active {
+      background: rgba(15, 76, 129, 0.22);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.22);
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+
+    .preview-box {
+      width: 100%;
+      flex: 1;
+      min-height: 320px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .preview-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .node-caption {
+      margin-top: 0.65rem;
+      padding: 0 0.15rem;
+    }
+
+    .node-caption h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .node-caption p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/index.html">Shiva Agrawal</a>
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <a href="/index.html#about">About Me</a>
+        <a href="/index.html#news">News</a>
+        <a href="/index.html#publications">Publications</a>
+        <a href="/index.html#gallery">Gallery</a>
+        <a href="/index.html#stack-hobbies">Hobbies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="page-header">
+      <h1>Multi-Sensor System &amp; Distributed Sensor Nodes</h1>
+      <p class="subtitle">Project IN2Lab &bull; 11 outdoor sensor nodes integrating cameras, radars, LiDARs, GNSS, and edge compute.</p>
+    </header>
+
+    <div style="margin: 1rem 0 1.25rem 0; padding: 0.9rem 1.1rem; background-color: #eff6ff; border-left: 4px solid #1d4ed8; border-radius: 8px; color: #1e3a8a; font-size: 0.95rem; line-height: 1.55;">
+      <strong>Role — Sensor Team Technical Lead (Jan 2021 – June 2022):</strong> While the broader IN2Lab project spanned dedicated Sensor, 
+      Communication, and Mission Control teams, my work focused exclusively on leading the <strong>Sensor Team</strong>—owning the multi-sensor, 
+      multi-node conceptualization, hardware and system design, development, lab and field testing, and deployment in collaboration with 
+      an external partner. <strong>The sensor node deployments, system architecture, 
+        and calibration workflows presented on this page represent the work I led and executed within this role.</strong>
+    </div>
+        </section>
+
+    <!-- Wide Two-Column Interactive Map + Sensor Node Image Viewer -->
+    <section class="section">
+      <div class="viewer-grid">
+        <div class="viewer-panel">
+          <div class="viewer-header">
+            <span><strong>Sensor Nodes Map</strong> (Click markers 1&ndash;11)</span>
+          </div>
+          <div class="map-wrapper" id="map-container">
+            <img src="/images/sub_pages/in2lab_system_design/mast_locations_on_map.jpg" alt="Sensor Node locations 1 to 11." />
+          </div>
+        </div>
+
+        <div class="viewer-panel">
+          <div class="viewer-header">
+            <span id="node-label"><strong>Sensor Node #5</strong></span>
+            <span id="node-counter">5 / 11</span>
+          </div>
+          <div class="preview-box">
+            <img id="node-image" src="/images/sub_pages/in2lab_system_design/sensor_node_5.jpg" alt="Sensor Node 5 view" />
+          </div>
+          <div class="node-caption">
+            <h3 id="node-title">Sensor Node 5</h3>
+            <p id="node-desc">Hello...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section">
+      <div class="panel">
+        <h2>My Contributions</h2>
+        <ul style="grid-template-columns: 1fr;">
+          <li><strong>Sensor Nodes &amp; Sensors (11 Nodes / 43 Sensors):</strong> A total of 43 sensors—27 RGB cameras (22 with 16 mm lenses and 5 with fisheye lenses), 8 2D automotive radars, 4 solid-state LiDARs, 3 V2X communication modules, and 1 GNSS receiver—were lab-tested, integrated, installed, and field-tested across 11 outdoor sensor nodes.</li>
+          <li><strong>Node-Level Hardware Design:</strong> Inside each node's control cabinet (mounted beside), sensors are connected to an industrial Gigabit Ethernet switch so all data flows smoothly into a local edge computer running ROS 1 on Ubuntu 18.04 LTS. GigE Vision cameras are plugged into 1G ports through PoE injectors/converters, 2D radars are linked to the network using CAN-to-Ethernet converters, and solid-state LiDARs are connected directly over GigE, while separate 12V, 24V, and 48V DC power supplies are routed to power the different components.</li>
+          <li><strong>Networking &amp; Time Synchronization:</strong> All 11 nodes are linked in a series chain back to a central system using optical fiber cables. To keep clocks aligned across the network, a GNSS receiver connected to the switch at Sensor Node 10 is used as the main time reference, keeping each node's NTP server and Ubuntu clock synchronized so ROS 1 sensor messages share consistent timestamps.</li>
+          <li><strong>Calibration:</strong> Prior to field deployment, each RGB camera was fitted with its respective lens, manually focused in the lab, and intrinsically calibrated using a checkerboard pattern to determine focal length, principal point, and lens distortion parameters (including wide-angle fisheye distortion). Once installed on site, dedicated target-based extrinsic calibration was performed on the road using high-visibility traffic cones placed at manually measured (X, Y) ground coordinates across the sensor fields of view. For each sensor node, every individual sensor—including RGB cameras (16 mm and fisheye lenses), 2D automotive radars, and solid-state LiDARs—was calibrated independently against the node's local ground-plane coordinate system (anchored at the mast base) so all heterogeneous sensor detections align within a unified local frame.</li>
+          <li><strong>Sensor Fusion Architecture:</strong> A two-stage fusion architecture was designed to avoid streaming raw sensor data: first, object-level fusion is performed at each sensor node to generate a local track list, which is then transmitted to the central computer for track-level global fusion in a shared global coordinate frame.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 
+    <section class="section">
+      <div class="panel">
+        <h2>System Demonstrations &amp; Field Validation</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
+          
+          <div>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000;">
+              <iframe 
+                src="https://www.youtube.com/embed/YOUR_VIDEO_ID_1" 
+                title="Synchronized Multi-Sensor ROS 1 Stream"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p style="margin-top: 0.6rem; font-size: 0.92rem;"><strong>Multi-Sensor ROS 1 Playback:</strong> Time-synchronized camera, radar, and solid-state LiDAR streams recorded from a roadside sensor node.</p>
+          </div>
+
+          <div>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000;">
+              <iframe 
+                src="https://www.youtube.com/embed/YOUR_VIDEO_ID_2" 
+                title="Target-Based Extrinsic Calibration Verification"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p style="margin-top: 0.6rem; font-size: 0.92rem;"><strong>Calibration Verification:</strong> Ground-plane target alignment across 16 mm, fisheye, radar, and LiDAR sensors.</p>
+          </div>
+
+        </div>
+      </div>
+    </section> Video Demonstrations Section -->
+
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Shiva Agrawal
+  </footer>
+
+  <script>
+    const sensorNodeData = [
+      { id: 1,  top: 60.8, left: 22.3, img: "/images/sub_pages/in2lab_system_design/sensor_node_1.jpg",  title: "Sensor Node 1",  desc: '2 RGB camera with 16 mm lens and 1 V2X communication module.' },
+      { id: 2,  top: 42.3, left: 16.9, img: "/images/sub_pages/in2lab_system_design/sensor_node_2.jpg",  title: "Sensor Node 2",  desc: "2 RGB camera with 16 mm lens." },
+      { id: 3,  top: 26.2, left: 13.5, img: "/images/sub_pages/in2lab_system_design/sensor_node_3.jpg",  title: "Sensor Node 3",  desc: "2 RGB camera with 16 mm lens." },
+      { id: 4,  top: 11.4, left: 14.9, img: "/images/sub_pages/in2lab_system_design/sensor_node_4.jpg",  title: "Sensor Node 4",  desc: "3 RGB camera (2 x 16 mm lens, 1 x fish eye lens), 2 2D automotive radars, and 2 solid state lidars." },
+      { id: 5,  top: 9.7,  left: 24.6, img: "/images/sub_pages/in2lab_system_design/sensor_node_5.jpg",  title: "Sensor Node 5",  desc: "3 RGB camera (2 x 16 mm lens, 1 x fish eye lens), 2 2D automotive radars, 1 solid state lidar, and 1 V2X communication module." },
+      { id: 6,  top: 10.9, left: 37.0, img: "/images/sub_pages/in2lab_system_design/sensor_node_6.jpg",  title: "Sensor Node 6",  desc: "3 RGB camera (2 x 16 mm lens, 1 x fish eye lens), 2 2D automotive radars, and 1 solid state lidars." },
+      { id: 7,  top: 12.1, left: 47.2, img: "/images/sub_pages/in2lab_system_design/sensor_node_7.jpg",  title: "Sensor Node 7",  desc: "2 RGB camera with 16 mm lens." },
+      { id: 8,  top: 13.4, left: 57.9, img: "/images/sub_pages/in2lab_system_design/sensor_node_8.jpg",  title: "Sensor Node 8",  desc: "2 RGB camera with 16 mm lens." },
+      { id: 9,  top: 14.8, left: 67.8, img: "/images/sub_pages/in2lab_system_design/sensor_node_9.jpg",  title: "Sensor Node 9",  desc: "3 RGB camera (2 x 16 mm lens, 1 x fish eye lens)." },
+      { id: 10, top: 16.0, left: 77.0, img: "/images/sub_pages/in2lab_system_design/sensor_node_10.jpg", title: "Sensor Node 10", desc: "2 RGB camera with 16 mm lens and one GNSS device (inside cabinet)." },
+      { id: 11, top: 16.8, left: 86.8, img: "/images/sub_pages/in2lab_system_design/sensor_node_11.jpg", title: "Sensor Node 11", desc: "3 RGB camera (2 x 16 mm lens, 1 x fish eye lens), 2 2D automotive radars, and 1 V2X communication module." }
+    ];
+
+    const mapContainer = document.getElementById("map-container");
+    const nodeImage = document.getElementById("node-image");
+    const nodeLabel = document.getElementById("node-label");
+    const nodeCounter = document.getElementById("node-counter");
+    const nodeTitle = document.getElementById("node-title");
+    const nodeDesc = document.getElementById("node-desc");
+
+    function selectSensorNode(id) {
+      const item = sensorNodeData.find(n => n.id === id);
+      if (!item) return;
+
+      document.querySelectorAll(".hotspot").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.id) === id);
+      });
+
+      nodeImage.src = item.img;
+      nodeImage.alt = `${item.title} view`;
+      nodeLabel.innerHTML = `<strong>Sensor Node #${item.id}</strong>`;
+      nodeCounter.textContent = `${item.id} / ${sensorNodeData.length}`;
+      nodeTitle.textContent = item.title;
+      nodeDesc.textContent = item.desc;
+    }
+
+    const DEFAULT_NODE_ID = 5;
+    sensorNodeData.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hotspot" + (item.id === DEFAULT_NODE_ID ? " active" : "");
+      btn.style.top = `${item.top}%`;
+      btn.style.left = `${item.left}%`;
+      btn.dataset.id = item.id;
+      btn.setAttribute("aria-label", `Select Sensor Node ${item.id}`);
+      btn.addEventListener("click", () => selectSensorNode(item.id));
+      mapContainer.appendChild(btn);
+    });
+    selectSensorNode(DEFAULT_NODE_ID);
+  </script>
+
+</body>
+</html>
