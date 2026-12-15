@@ -15,7 +15,7 @@
       --accent: #0f4c81;
       --accent-soft: #eef5fc;
       --tag-bg: #f3f4f6;
-      --max-w: 1400px;
+      --max-w: 1280px;
     }
 
     * {
@@ -278,6 +278,64 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    .gallery-sources {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.gallery-sources h3 {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-sources ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+    .copyright-notice {
+      margin: 0.85rem 0 1rem 0;
+      padding: 0.7rem 1rem;
+      background-color: #fef2f2;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      color: #7f1d1d;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .gallery-sources {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.gallery-sources h3 {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-sources ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
   </style>
 </head>
 <body>
@@ -299,8 +357,11 @@
 
     <section class="page-header">
       <h1>Multi-Sensor System &amp; Distributed Sensor Nodes</h1>
-      <p class="subtitle">Project IN2Lab &bull; 11 outdoor sensor nodes integrating cameras, radars, LiDARs, GNSS, and edge compute.</p>
+      <p class="subtitle">Project IN2Lab&#178 &bull; 11 outdoor sensor nodes integrating cameras, radars, LiDARs, GNSS, and edge compute.</p>
     </header>
+    <div class="copyright-notice" role="note">
+  <strong>Copyright Notice:</strong> All original images and video content on this page are protected by copyright, while figures and media adapted from published works remain subject to their respective publisher or author copyrights as cited. Unauthorized distribution, reproduction, or sharing is prohibited.
+</div>
 
     <div style="margin: 1rem 0 1.25rem 0; padding: 0.9rem 1.1rem; background-color: #eff6ff; border-left: 4px solid #1d4ed8; border-radius: 8px; color: #1e3a8a; font-size: 0.95rem; line-height: 1.55;">
       <strong>Role — Sensor Team Technical Lead (Jan 2021 – June 2022):</strong> While the broader IN2Lab project spanned dedicated Sensor, 
@@ -316,7 +377,7 @@
       <div class="viewer-grid">
         <div class="viewer-panel">
           <div class="viewer-header">
-            <span><strong>Sensor Nodes Map</strong> (Click markers 1&ndash;11)</span>
+            <span><strong>Sensor Nodes Map&#185</strong> (Click markers 1&ndash;11)</span>
           </div>
           <div class="map-wrapper" id="map-container">
             <img src="/images/sub_pages/in2lab_system_design/mast_locations_on_map.jpg" alt="Sensor Node locations 1 to 11." />
@@ -351,6 +412,14 @@
         </ul>
       </div>
     </section>
+
+      <div class="gallery-sources" aria-label="Image sources">
+    <h3>Sources</h3>
+    <ul>
+      <li>&#185; S. Agrawal and G. Elger, "Concept of Infrastructure Based Environment Perception for IN2Lab test field for Automated Driving," 2021 IEEE International Smart Cities Conference (ISC2), Manchester, United Kingdom, 2021, pp. 1-4, doi: 10.1109/ISC253183.2021.9562894.</a></li>
+      <li>&#178; This work was supported by the Federal Ministry of Research, Technology and Space (BMFTR) under the reserach project - In2lab.</li>
+    </ul>
+  </div>
 
     <!-- 
     <section class="section">

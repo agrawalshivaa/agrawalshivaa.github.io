@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Sensor System 2 &mdash; Shiva Agrawal</title>
+  <title>Multi-Sensor System 3 &mdash; Shiva Agrawal</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
@@ -14,10 +14,10 @@
       --border: #e5e7eb;
       --accent: #0f4c81;
       --accent-soft: #eef5fc;
-      --max-w: 1400px;
+      --max-w: 1280px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -237,24 +237,6 @@
       background: #e5e7eb;
     }
 
-    .thumb-title {
-      margin-top: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .thumb-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     /* Right Large Preview Panel tailored for 2:1 images */
     .large-preview-box {
       flex: 1;
@@ -333,6 +315,40 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    .copyright-notice {
+      margin: 0.85rem 0 1rem 0;
+      padding: 0.7rem 1rem;
+      background-color: #fef2f2;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      color: #7f1d1d;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .gallery-sources {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.gallery-sources h3 {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-sources ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
   </style>
 </head>
 <body>
@@ -353,15 +369,20 @@
   <main class="page">
 
     <section class="page-header">
-      <h1>Multi-Sensor System for AI-perception</h1>
-      <p class="page-subtitle">Project InFra &bull; One portable sensor node integrating RGB camera, 3D radar, 3D LiDAR, and edge computing device.</p>
+      <h1>Multi-Sensor Node for AI Perception and VRU safety</h1>
+      <p class="page-subtitle">Project INANI&#178 &bull; Deployed multi-sensor node integrating 3 x RGB cameras, 2 x 3D LiDAR, 2 x weather sensors, 
+        and GPU-integrated edge computing device for real-time perception.</p>
 
-      <div class="role-banner">
-        <strong>Role — Perception Sensor System Lead:</strong> Complete end-to-end ownership of a single-node perception sensor system—covering
-        sensor node development, time synchronization, calibration, data collection, and data annotation, as well as camera- and radar-based
-        feature-level fusion for 3D road user detection and object-level fusion algorithms for benchmarking.
+      <div class="copyright-notice" role="note">
+  <strong>Copyright Notice:</strong> All original images and video content on this page are protected by copyright, while figures and media adapted from published works remain subject to their respective publisher or author copyrights as cited. Unauthorized distribution, reproduction, or sharing is prohibited.
 </div>
-    </section>
+
+    <div class="role-banner">
+      <strong>Role: </strong> End-to-end ownership of the multi-sensor perception 
+      system integrating 3 RGB cameras and a 3D LiDAR—covering hardware-triggered and PTP time synchronization, 
+      calibration, 2D camera and 3D LiDAR object detection, object-level sensor fusion, an IoT-based dashboard development, and traffic 
+      light control for dedicated use cases for VRU safety.
+    </div>
 
     <!-- Single-Column Vertical Thumbnail Strip + Wide Right Large Photo Preview -->
     <section class="section">
@@ -369,7 +390,6 @@
 
         <div class="gallery-sidebar">
           <div class="panel-header">
-            <span><strong>Thumbnails</strong></span>
           </div>
 
           <div class="thumb-scroll-box" id="thumb-scroll-box">
@@ -380,11 +400,11 @@
         <div class="gallery-preview">
           <div class="panel-header">
             <span id="preview-badge"><strong>Photo 1</strong></span>
-            <span id="preview-counter">1 / 6</span>
+            <span id="preview-counter">1 / 7</span>
           </div>
 
           <div class="large-preview-box">
-            <img id="large-image" src="/images/placeholder_1.jpg" alt="Photo 1 large preview" />
+            <img id="large-image" src="/images/sub_pages/inani_system_design/001.jpg" alt="Photo 1 large preview" />
           </div>
 
           <div class="preview-meta">
@@ -396,33 +416,40 @@
       </div>
     </section>
 
-   <section class="section">
+    <section class="section">
   <div class="panel">
-    <h2>System Overview</h2>
     <ul style="grid-template-columns: 1fr;">
-      <li><strong>Sensors (1 Node / 3 Sensors):</strong> A single perception sensor node integrates 1 RGB camera, 1 3D radar, and 1 3D LiDAR 
-        for 3D road user perception.</li>
-      <li><strong>Node-Level Hardware Design:</strong> Inside the node's control cabinet, sensors are connected to 
-        an industrial Gigabit Ethernet switch so data streams feed into a local edge computer running ROS 1 on Ubuntu 18.04 LTS,
-         with the camera connected via PoE, the 3D radar interfaced to the network through a BRR-to-Ethernet converter, 
-         and the 3D LiDAR connected directly over Ethernet, while separate 12V, 24V, and 48V DC power supplies power the hardware components 
-         and an Orin AGX is connected during data collection in bad weather conditions.</li>
-      <li><strong>Time Synchronization:</strong> Software-based clock synchronization is performed using NTP synchronized using the 
-        internet so sensor streams and ROS 1 messages maintain aligned timestamps; camera (30 fps) and radar (20 fps) 
-        frames are aligned in software within 10 ms, and synchronized camera–radar frames are aligned with LiDAR (20 fps) within 25 ms 
-        exclusively for ground-truth (GT) scenes.</li>
-      <li><strong>Calibration:</strong> Camera intrinsic parameters are determined in the lab using a checkerboard pattern, 
-        while cross-sensor extrinsic calibration across the RGB camera, 3D radar, and 3D LiDAR is performed using developed static multi-target-pair 
-        auto-calibration method, combining Mask-RCNN target detection on the camera, intensity filtering with DBSCAN on the LiDAR, 
-        and RCS filtering on the radar, followed by target-pair validation, PnP-RANSAC for 3D-to-2D projection, 
-        and rigid 3D-to-3D transformation alignment.</li> 
-        <li><strong>Data Collection &amp; Annotation:</strong> Field recordings are collected using a custom GUI-based tool built with ROS 1 
-            and Qt in Python, and the resulting datasets are annotated for perception development and evaluation using developed semi-automatic annotation framework.</li>
-       <li><strong>Sensor Fusion:</strong> A camera- and radar-based feature-level AI-fusion algorithm is developed for 
-        3D road user detection in bad light adn weather conditions, alongside object-level fusion algorithms for benchmarking.</li>
+      <li><strong>Sensors &amp; Node Architecture:</strong> A mobile perception sensor mast integrates 3 x RGB cameras (left, middle, right), 
+        2 x 3D LiDAR, 2 x weather sensors, and an edge computing device with integrated GPU inside a control cabinet.</li>
+      <li><strong>Cabinet &amp; Network Hardware:</strong> Inside the control cabinet, sensor streams connect through a 1G/10G network switch 
+        and 5G router to the GPU-enabled edge compute node running ROS 2 on Ubuntu 22.04 LTS, supported by 3-camera power/data interface hardware, 
+        two LiDAR power/data interface hardware, two weather sensor interface, DC power supply modules, and AC sockets with safety switches.</li>
+      <li><strong>Hardware Triggering &amp; PTP Time Synchronization:</strong> Clock synchronization uses PTP alongside hardware-triggered 
+        capture where a pulse from the LiDAR OS1 interface box (`MULTIPURPOSE_IO`) routes through an Arduino Nano trigger circuit to 
+        generate hardware trigger signals and shared ground lines for the three RGB cameras (`Camera left`, `Camera middle`, `Camera right`).</li>
+      <li><strong>Calibration:</strong> Camera intrinsic parameters are calibrated using a checkerboard pattern, while cross-sensor extrinsic 
+        calibration uses a static multi-target-pair auto-calibration pipeline—combining Mask-RCNN target detection on camera images, 
+        intensity filtering with DBSCAN clustering on LiDAR point clouds, and target-pair validation with PnP-RANSAC (3D-to-2D) and 
+        rigid least-squares alignment (3D-to-3D).</li>
+     <li><strong>Perception &amp; Sensor Fusion Architecture:</strong> Multi-camera 2D object detections (from the three RGB cameras) 
+      and 3D LiDAR object detections (provided by an external company) are temporally aligned and spatially mapped into a common coordinate frame, 
+      where track-level / late-stage sensor fusion associates cross-modal detections to resolve occlusions, refine classifications, 
+      and maintain consistent multi-modal road-user tracks.</li>
+      <li><strong>IoT Dashboard &amp; Traffic Light Control:</strong> Live system outputs are exposed through an IoT monitoring dashboard 
+        featuring traffic light control signal monitoring (including pedestrian signal and green/extension timing), 
+        live weather telemetry (temperature, conditions, precipitation rate, visibility), and map-based road-user tracking for 
+        dedicated traffic-control use cases.</li>
     </ul>
   </div>
 </section>
+
+  <div class="gallery-sources" aria-label="Image sources">
+    <h3>Sources</h3>
+    <ul>
+      <li>&#185; S. Agrawal, S. Bhanderi, Z. Yan, and G. Elger, "Hardware-triggered Time Synchronization of Roadside Multi-lidar, Multi-camera Measurement System for Accurate Data Alignment," <em>arXiv preprint</em> arXiv:2607.15889, Jul. 2026. [Online]. Available: <a href="https://arxiv.org/abs/2607.15889" target="_blank" rel="noopener">https://arxiv.org/abs/2607.15889</a></li>
+      <li>&#178; This work was supported by the Federal Ministry of Research, Technology and Space (BMFTR) under the reserach project - INANI.</li>
+    </ul>
+  </div>
 
   </main>
 
@@ -432,9 +459,28 @@
 
   <script>
     const galleryItems = [
-      { id: "p1", category: "Category A", tag: "Tag 1", img: "/images/sub_pages/infra_system_design/001.jpg", title: "Photo 1 Title", desc: "Placeholder description text for Photo 1." },
-      { id: "p2", category: "Category A", tag: "Tag 2", img: "/images/sub_pages/infra_system_design/002.jpg", title: "Photo 2 Title", desc: "Placeholder description text for Photo 2." },
-      { id: "p3", category: "Category B", tag: "Tag 1", img: "/images/sub_pages/infra_system_design/003.jpg", title: "Photo 3 Title", desc: "Placeholder description text for Photo 3." },    ];
+      { id: "p1", tag: "001", img: "/images/sub_pages/inani_system_design/001.jpg", 
+        title: 'Deployed multi-sensor node', 
+        desc: 'Multi-sensor node integrating 3 x RGB cameras, 2 x 3D LiDAR, 2 x weather sensors, and GPU-integrated edge computing device for real-time perception.\u00B9' },
+
+      { id: "p2", tag: "002", img: "/images/sub_pages/inani_system_design/002.jpg", 
+        title: "Control cabinet & power layout", desc: "Internal cabinet arrangement housing camera power and data interfaces, LiDAR power/data unit, network switch, DC power supplies, and edge compute hardware.\u00B9" },
+
+      { id: "p3", tag: "003", img: "/images/sub_pages/inani_system_design/003.jpg", 
+        title: "Multi-camera field of view", desc: "Three-camera view coverage (minimal overlap) configured to monitor traffic lanes and approaches." },
+
+      { id: "p4", tag: "004", img: "/images/sub_pages/inani_system_design/004.jpg", 
+        title: "Multi-lidar field of view", desc: "Two lidar view covering full field of view and removing blindpot below the sensor node." },
+
+      { id: "p5", tag: "005", img: "/images/sub_pages/inani_system_design/005.jpg", 
+        title: "IoT-dashboard", desc: "IoT-dashbaord developed using ROS2 and MQTT for remote real-time monitoring of road users (in GPS coordinates) and other metadata." },
+
+      { id: "p6", tag: "006", img: "/images/sub_pages/inani_system_design/006.jpg", 
+        title: "Deployed multi-sensor node (another view)", desc: "" },
+
+      { id: "p7", tag: "007", img: "/images/sub_pages/inani_system_design/007.jpg", 
+        title: "Hardware trigger & sync wiring", desc: "Trigger pulse routing between the microcontroller/sync interface and RGB cameras alongside LiDAR timing integration.\u00B9" }
+    ];
 
     const thumbList = document.getElementById("thumb-list");
     const largeImage = document.getElementById("large-image");
@@ -453,7 +499,7 @@
 
       largeImage.src = item.img;
       largeImage.alt = `${item.title} large preview`;
-      previewBadge.innerHTML = `<strong>${item.category}</strong> &middot; ${item.tag}`;
+      previewBadge.innerHTML = `${item.tag}`;
       previewCounter.textContent = `${index + 1} / ${total}`;
       previewTitle.textContent = item.title;
       previewDesc.textContent = item.desc;
@@ -467,12 +513,9 @@
         btn.type = "button";
         btn.className = "thumb-card" + (item.id === activeId ? " active" : "");
         btn.dataset.id = item.id;
+        btn.setAttribute("aria-label", item.title);
 
-        btn.innerHTML = `
-          <img src="${item.img}" alt="${item.title}" loading="lazy" />
-          <span class="thumb-title">${item.title}</span>
-          <span class="thumb-sub">${item.tag}</span>
-        `;
+        btn.innerHTML = `<img src="${item.img}" alt="${item.title}" loading="lazy" />`;
 
         btn.addEventListener("click", () => selectPhoto(item, idx, galleryItems.length));
         thumbList.appendChild(btn);
